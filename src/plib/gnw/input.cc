@@ -8,6 +8,7 @@
 #include "plib/color/color.h"
 #include "plib/gnw/button.h"
 #include "plib/gnw/dxinput.h"
+#include "plib/gnw/gamepad.h"
 #include "plib/gnw/gnw.h"
 #include "plib/gnw/grbuf.h"
 #include "plib/gnw/intrface.h"
@@ -1104,6 +1105,13 @@ void GNW95_process_message()
         case SDL_FINGERUP:
             touch_handle_end(&(e.tfinger));
             break;
+        case SDL_CONTROLLERDEVICEADDED:
+        case SDL_CONTROLLERDEVICEREMOVED:
+        case SDL_CONTROLLERAXISMOTION:
+        case SDL_CONTROLLERBUTTONDOWN:
+        case SDL_CONTROLLERBUTTONUP:
+            gamepad_handle_event(&e);
+            break;
         case SDL_KEYDOWN:
         case SDL_KEYUP:
             if (!kb_is_disabled()) {
@@ -1139,6 +1147,7 @@ void GNW95_process_message()
     }
 
     touch_process_gesture();
+    gamepad_update();
 
     if (GNW95_isActive && !kb_is_disabled()) {
         // NOTE: Uninline

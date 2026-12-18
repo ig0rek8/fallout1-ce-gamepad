@@ -1,5 +1,7 @@
 #include "plib/gnw/dxinput.h"
 
+#include "plib/gnw/gamepad.h"
+
 namespace fallout {
 
 static bool dxinput_mouse_init();
@@ -25,6 +27,8 @@ bool dxinput_init()
         goto err;
     }
 
+    gamepad_init();
+
     return true;
 
 err:
@@ -37,6 +41,7 @@ err:
 // 0x4E0478
 void dxinput_exit()
 {
+    gamepad_exit();
     SDL_QuitSubSystem(SDL_INIT_EVENTS);
 }
 
@@ -71,6 +76,8 @@ bool dxinput_get_mouse_state(MouseData* mouseState)
 
     gMouseWheelDeltaX = 0;
     gMouseWheelDeltaY = 0;
+
+    gamepad_update_mouse(mouseState);
 
     return true;
 }

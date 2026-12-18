@@ -1,0 +1,44 @@
+name: Build Android APK (Gamepad Edition)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+          cache: gradle
+
+      - name: Cache CMake build
+        uses: actions/cache@v4
+        with:
+          path: os/android/app/.cxx
+          key: android-cmake-gamepad-${{ hashFiles('CMakeLists.txt', 'os/android/app/build.gradle') }}
+          restore-keys: |
+            android-cmake-gamepad-
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x os/android/gradlew
+
+      - name: Build Debug APK
+        run: |
+          cd os/android
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: fallout1-ce-gamepad-apk
+          path: os/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

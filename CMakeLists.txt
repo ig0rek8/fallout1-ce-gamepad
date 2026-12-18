@@ -268,6 +268,8 @@ target_sources(${EXECUTABLE_NAME} PUBLIC
     "src/platform_compat.h"
     "src/pointer_registry.cc"
     "src/pointer_registry.h"
+    "src/plib/gnw/gamepad.cc"
+    "src/plib/gnw/gamepad.h"
     "src/plib/gnw/touch.cc"
     "src/plib/gnw/touch.h"
 )
